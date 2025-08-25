@@ -1,35 +1,46 @@
-# 🛒 E-Commerce Order Management System (MySQL)
-
-This project demonstrates a **real-world database solution** for managing customers, products, orders, payments, and shipments in an e-commerce environment.  
-It highlights the use of **SQL triggers, stored procedures, transactions, and analytical queries** to enforce business rules, ensure data integrity, and generate valuable business insights.
+# 📘 README.md — E-Commerce Order Management System (MySQL)
 
 ---
 
-## ✨ Features
-- 📦 **Normalized schema** covering customers, products, orders, payments, and shipments  
-- ⚡ **Trigger** for real-time stock validation & automatic order total calculation  
-- 🔒 **Stored procedure with transactions** for secure, atomic payment processing  
-- 📊 **Analytical queries** for revenue tracking, best-selling products, and low-stock alerts  
-- 🚀 **Indexes** on key columns for optimized query performance  
+## 📌 Overview
+
+The **E-Commerce Order Management System** is a database project built using **MySQL**.  
+It demonstrates real-world concepts of **database design, constraints, triggers, stored procedures, transactions, indexing, and reporting queries**.
+
+The system simulates how an e-commerce platform manages products, customers, orders, payments, and shipments — all while ensuring **data integrity and business logic enforcement inside the database**.
 
 ---
 
-## ⚙️ Tech Stack
-- **Database:** MySQL 8+  
-- **Concepts Used:** Triggers, Stored Procedures, Transactions, Indexing, Reporting Queries  
+## 🎯 Features
+
+- **Database schema** with proper normalization (Products, Customers, Orders, Order Items, Payments, Shipments, Categories)  
+- **Constraints & relationships**: Primary keys, foreign keys, unique constraints, and checks  
+- **Trigger**: Automatically calculates order totals, validates stock, decrements inventory, and prevents overselling  
+- **Stored Procedure**: Handles atomic payments (`sp_pay_order`) with transactions and validations  
+- **Transactions**: Ensures consistency for critical operations (e.g., payment processing)  
+- **Indexes**: For fast lookups on frequently queried columns  
+- **Sample Data**: Customers, categories, products, orders, and order items  
+- **Reporting Queries**: Business insights such as top products, revenue by month, low stock alerts, and repeat customers  
 
 ---
 
-## 🚀 Usage Example
+## 🏗️ Database Schema (ER Model)
 
-```sql
--- 1. Create an order
-INSERT INTO orders (customer_id, order_date) VALUES (1, NOW());
+**Main entities:**
+- `customers` – Registered buyers  
+- `categories` – Product categories (Mobiles, Laptops, Accessories)  
+- `products` – Items available for purchase (with stock & price)  
+- `orders` – Orders placed by customers  
+- `order_items` – Products inside each order  
+- `payments` – Transactions linked to orders  
+- `shipments` – Delivery status of orders  
 
--- 2. Add items (trigger validates stock & updates totals)
-INSERT INTO order_items (order_id, product_id, quantity, unit_price, line_total)
-VALUES (1, 2, 1, 0, 0);
+---
 
--- 3. Process payment with stored procedure
-SET @amt = (SELECT total_amount FROM orders WHERE order_id = 1);
-CALL sp_pay_order(1, @amt, 'UPI', 'TXN12345');
+## ⚙️ Setup Instructions
+
+1. Install **MySQL 8+** and open MySQL Workbench (or CLI)  
+2. Create a new database:
+   ```sql
+   CREATE DATABASE ecommerce_demo;
+   USE ecommerce_demo;
